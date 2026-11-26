@@ -40,6 +40,8 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
 	const onConfirmRef = useRef<(() => Promise<void> | void) | null>(null);
 
 	const confirm = ({ onConfirm, ...options }: ConfirmOptions) => {
+		// Keep the active confirmation; overlapping requests are ignored.
+		if (onConfirmRef.current !== null) return;
 		onConfirmRef.current = onConfirm;
 		setDialogState({ ...options, open: true, isLoading: false });
 	};
